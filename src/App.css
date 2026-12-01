@@ -547,3 +547,32 @@
   color: #1769aa;
   font-weight: 700;
 }
+
+/* ================= NOVO (Aula 12, Etapa 3): telas conforme o perfil ================= */
+/* "Acesso negado": a versão em tela do 403 */
+.acesso-negado h2 {
+  margin: 0;
+  color: #b42318;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* o convite ao visitante, no lugar da ficha de inscrição */
+.convite-login {
+  margin: 0;
+  padding: 12px 16px;
+  background: #eef6fd;
+  border-left: 4px solid #1769aa;
+  border-radius: 10px;
+  color: #174a7c;
+}
+
+.convite-login a {
+  color: #1769aa;
+  font-weight: 700;
+}
+
+/* "Você será inscrito como ..." */
+.inscricao-quem {
+  margin: 0;
+  color: #526174;
+}

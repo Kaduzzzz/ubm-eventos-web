@@ -7,6 +7,7 @@ import Sobre from "./pages/Sobre";
 import NaoEncontrado from "./pages/NaoEncontrado";
 import Login from "./pages/Login"; // NOVO (Aula 12)
 import Cadastro from "./pages/Cadastro"; // NOVO (Aula 12)
+import RotaProtegida from "./components/RotaProtegida"; // NOVO (Aula 12)
 import "./App.css";
 
 function App() {
@@ -15,13 +16,18 @@ function App() {
       {/* A Rota mãe com o Layout de navegação */}
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        {/* NOVO (Aula 9): o formulário de cadastro */}
-        <Route path="/eventos/novo" element={<NovoEvento />} />
         <Route path="/eventos/:id" element={<EventoDetalhe />} />
         <Route path="/sobre" element={<Sobre />} />
         {/* NOVO (Aula 12): as portas de entrada, públicas */}
         <Route path="/login" element={<Login />} />
         <Route path="/cadastro" element={<Cadastro />} />
+
+        {/* NOVO (Aula 12, Etapa 3): rotas só do administrador */}
+        <Route element={<RotaProtegida perfis={["ADMIN"]} />}>
+          {/* MOVIDO (Aula 12): o formulário da Aula 9 agora é do ADMIN */}
+          <Route path="/eventos/novo" element={<NovoEvento />} />
+        </Route>
+
         {/* Rota curinga para páginas que não existem */}
         <Route path="*" element={<NaoEncontrado />} /> 
       </Route>

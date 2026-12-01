@@ -7,6 +7,7 @@ import {
   listarInscritos, // DESAFIO (Aula 10)
 } from "../servicos/eventos";
 import FormularioInscricao from "../components/FormularioInscricao"; // NOVO (Aula 10)
+import { useSessao } from "../contexto/SessaoContext"; // NOVO (Aula 12)
 
 function EventoDetalhe() {
   const { id } = useParams();
@@ -17,6 +18,7 @@ function EventoDetalhe() {
   // DESAFIO (Aula 9): os Hooks novos ficam no topo, antes dos ifs
   const [excluindo, setExcluindo] = useState(false);
   const navigate = useNavigate();
+  const { usuario } = useSessao(); // NOVO (Aula 12): quem está vendo a página
 
   useEffect(() => {
     async function carregarEvento() {
@@ -119,15 +121,18 @@ function EventoDetalhe() {
         )}
       </section>
 
-      {/* DESAFIO (Aula 9): exclusão pelo portal */}
-      <button
-        type="button"
-        className="botao botao-perigo"
-        onClick={excluir}
-        disabled={excluindo}
-      >
-        {excluindo ? "Excluindo..." : "Excluir evento"}
-      </button>
+      {/* DESAFIO (Aula 9): exclusão pelo portal
+          ALTERADO (Aula 12): só o ADMIN vê o botão — quem proíbe de verdade é a API (403) */}
+      {usuario?.perfil === "ADMIN" && (
+        <button
+          type="button"
+          className="botao botao-perigo"
+          onClick={excluir}
+          disabled={excluindo}
+        >
+          {excluindo ? "Excluindo..." : "Excluir evento"}
+        </button>
+      )}
     </article>
   );
 }

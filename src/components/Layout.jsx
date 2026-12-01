@@ -23,8 +23,10 @@ function Layout() {
       <Header />
       <nav className="app-nav">
         <NavLink to="/" end>Eventos</NavLink>
-        {/* NOVO (Aula 9): leva ao formulário de cadastro */}
-        <NavLink to="/eventos/novo">Novo evento</NavLink>
+        {/* ALTERADO (Aula 12, Etapa 3): só o ADMIN vê o que só ele pode fazer */}
+        {usuario?.perfil === "ADMIN" && (
+          <NavLink to="/eventos/novo">Novo evento</NavLink>
+        )}
         <NavLink to="/sobre">Sobre o projeto</NavLink>
 
         {/* NOVO (Aula 12): a área da sessão, à direita do menu */}
