@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router";
-import axios from "axios";
+import { listarEventos } from "../servicos/eventos"; // ALTERADO (Aula 10)
 import EventoCard from "../components/EventoCard";
 
 function Home() {
@@ -17,8 +17,7 @@ function Home() {
     // a função mora dentro do efeito: o setState só roda depois do await
     async function carregarEventos() {
       try {
-        const resposta = await axios.get('http://localhost:3001/eventos');
-        setEventos(resposta.data);
+        setEventos(await listarEventos()); // ALTERADO (Aula 10): o serviço
       } catch {
         setErro(true);
       } finally {

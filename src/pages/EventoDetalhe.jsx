@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router";
-import axios from "axios";
+// ALTERADO (Aula 10): as funções do serviço no lugar do axios
+import { buscarEvento, excluirEvento } from "../servicos/eventos";
 
 function EventoDetalhe() {
   const { id } = useParams();
@@ -14,8 +15,7 @@ function EventoDetalhe() {
   useEffect(() => {
     async function carregarEvento() {
       try {
-        const resposta = await axios.get(`http://localhost:3001/eventos/${id}`);
-        setEvento(resposta.data);
+        setEvento(await buscarEvento(id)); // ALTERADO (Aula 10)
       } catch {
         setErro(true);
       } finally {
@@ -32,7 +32,7 @@ function EventoDetalhe() {
 
     setExcluindo(true);
     try {
-      await axios.delete(`http://localhost:3001/eventos/${id}`); // 204
+      await excluirEvento(id); // 204 — ALTERADO (Aula 10): o serviço
       navigate("/");
     } catch {
       window.alert("Não foi possível excluir o evento.");
