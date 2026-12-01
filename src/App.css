@@ -495,3 +495,55 @@
   color: #b42318;
   border-color: #f3c2bd;
 }
+
+/* ================= NOVO (Aula 12, Etapa 2): login e cadastro ================= */
+/* as duas páginas de acesso: o cartão do .pagina, mais estreito */
+.pagina-acesso {
+  max-width: 460px;
+  padding: 40px 34px;
+  text-align: left;
+}
+
+.pagina-acesso h2 {
+  text-align: center;
+  font-size: 1.9rem;
+}
+
+/* dentro do cartão, formulário e erros ocupam a largura toda */
+.pagina-acesso .formulario,
+.pagina-acesso .form-erros {
+  max-width: none;
+}
+
+.pagina-acesso .botao {
+  align-self: stretch;
+}
+
+.pagina-acesso label small {
+  font-weight: 400;
+  color: #64748b;
+}
+
+/* "Entre com a sua conta para continuar" */
+.acesso-aviso {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background: #eef6fd;
+  border-left: 4px solid #1769aa;
+  border-radius: 10px;
+  color: #174a7c;
+}
+
+/* "Ainda não tem conta? Crie a sua" */
+.acesso-troca {
+  margin: 22px 0 0;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.acesso-troca a {
+  color: #1769aa;
+  font-weight: 700;
+}
