@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router";
 // ALTERADO (Aula 10): as funções do serviço no lugar do axios
-import { buscarEvento, excluirEvento } from "../servicos/eventos";
+import {
+  buscarEvento,
+  excluirEvento,
+  listarInscritos, // DESAFIO (Aula 10)
+} from "../servicos/eventos";
 import FormularioInscricao from "../components/FormularioInscricao"; // NOVO (Aula 10)
 
 function EventoDetalhe() {
   const { id } = useParams();
   const [evento, setEvento] = useState(null);
+  const [inscritos, setInscritos] = useState([]); // DESAFIO (Aula 10)
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(false);
   // DESAFIO (Aula 9): os Hooks novos ficam no topo, antes dos ifs
@@ -16,7 +21,13 @@ function EventoDetalhe() {
   useEffect(() => {
     async function carregarEvento() {
       try {
-        setEvento(await buscarEvento(id)); // ALTERADO (Aula 10)
+        // DESAFIO (Aula 10): o evento e os inscritos, ao mesmo tempo
+        const [dados, lista] = await Promise.all([
+          buscarEvento(id),
+          listarInscritos(id),
+        ]);
+        setEvento(dados);
+        setInscritos(lista);
       } catch {
         setErro(true);
       } finally {
@@ -49,6 +60,10 @@ function EventoDetalhe() {
       inscritos: anterior.inscritos + 1,
       vagasRestantes: anterior.vagasRestantes - 1,
     }));
+    // DESAFIO (Aula 10): relê a lista — o nome novo aparece sem F5
+    listarInscritos(id)
+      .then(setInscritos)
+      .catch(() => {}); // se falhar, a lista anterior continua
   }
 
   if (carregando) {
@@ -88,6 +103,20 @@ function EventoDetalhe() {
           esgotado={evento.vagasRestantes <= 0}
           aoInscrever={registrarInscricao}
         />
+      </section>
+
+      {/* DESAFIO (Aula 10): quem já se inscreveu — só os nomes */}
+      <section className="inscricao">
+        <h3>Inscritos ({inscritos.length})</h3>
+        {inscritos.length === 0 ? (
+          <p className="inscritos-vazio">Ninguém se inscreveu ainda.</p>
+        ) : (
+          <ol className="lista-inscritos">
+            {inscritos.map((inscrito) => (
+              <li key={inscrito.id}>{inscrito.nome}</li>
+            ))}
+          </ol>
+        )}
       </section>
 
       {/* DESAFIO (Aula 9): exclusão pelo portal */}

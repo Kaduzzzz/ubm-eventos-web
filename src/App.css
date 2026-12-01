@@ -433,3 +433,17 @@
   border-radius: 10px;
   color: #8a5a12;
 }
+
+/* ================= DESAFIO (Aula 10): a lista de inscritos ================= */
+.lista-inscritos {
+  margin: 0;
+  padding-left: 22px;
+  color: #172033;
+  line-height: 1.9;
+}
+
+.inscritos-vazio {
+  margin: 0;
+  color: #64748b;
+  font-style: italic;
+}
