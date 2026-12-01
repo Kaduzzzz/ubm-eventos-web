@@ -26,3 +26,8 @@ export async function listarMinhasInscricoes() {
   const resposta = await api.get("/me/inscricoes");
   return resposta.data;
 }
+
+// DESAFIO (Aula 12): DELETE /me/inscricoes/:id -> 204; 404 se não for sua
+export async function cancelarInscricao(id) {
+  await api.delete(`/me/inscricoes/${id}`);
+}

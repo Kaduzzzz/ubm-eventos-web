@@ -701,3 +701,29 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* ================= DESAFIO (Aula 12): cancelar inscrição ================= */
+/* a data e o botão empilhados, à direita do cartão */
+.minhas-inscricoes li .inscricao-acoes {
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.botao-cancelar {
+  padding: 6px 12px;
+  border: 1px solid #f3c2bd;
+  border-radius: 8px;
+  background: #fff;
+  color: #b42318;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-cancelar:hover {
+  background: #fdecea;
+}
+
+.botao-cancelar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
