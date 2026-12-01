@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router";
 // ALTERADO (Aula 10): as funções do serviço no lugar do axios
 import { buscarEvento, excluirEvento } from "../servicos/eventos";
+import FormularioInscricao from "../components/FormularioInscricao"; // NOVO (Aula 10)
 
 function EventoDetalhe() {
   const { id } = useParams();
@@ -40,6 +41,16 @@ function EventoDetalhe() {
     }
   }
 
+  // NOVO (Aula 10): a ficha chama esta função quando a API responde 201
+  function registrarInscricao() {
+    // forma funcional do set: o novo evento sai do ANTERIOR
+    setEvento((anterior) => ({
+      ...anterior,
+      inscritos: anterior.inscritos + 1,
+      vagasRestantes: anterior.vagasRestantes - 1,
+    }));
+  }
+
   if (carregando) {
     return <p className="aviso">Carregando detalhes do evento...</p>;
   }
@@ -64,7 +75,20 @@ function EventoDetalhe() {
       {evento.palestrante && (
         <p className="detalhe-info"><strong>Palestrante:</strong> {evento.palestrante}</p>
       )}
-      <p className="detalhe-vagas">{evento.vagas} vagas disponíveis</p>
+      {/* ALTERADO (Aula 10): as vagas que sobram, calculadas pela API */}
+      <p className="detalhe-vagas">
+        {evento.vagasRestantes} de {evento.vagas} vagas disponíveis
+      </p>
+
+      {/* NOVO (Aula 10): a inscrição */}
+      <section className="inscricao">
+        <h3>Inscreva-se</h3>
+        <FormularioInscricao
+          eventoId={evento.id}
+          esgotado={evento.vagasRestantes <= 0}
+          aoInscrever={registrarInscricao}
+        />
+      </section>
 
       {/* DESAFIO (Aula 9): exclusão pelo portal */}
       <button
