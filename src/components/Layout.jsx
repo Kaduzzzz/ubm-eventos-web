@@ -25,8 +25,13 @@ function Layout() {
         <NavLink to="/" end>Eventos</NavLink>
         {/* ALTERADO (Aula 12, Etapa 3): só o ADMIN vê o que só ele pode fazer */}
         {usuario?.perfil === "ADMIN" && (
-          <NavLink to="/eventos/novo">Novo evento</NavLink>
+          <>
+            <NavLink to="/eventos/novo">Novo evento</NavLink>
+            <NavLink to="/admin">Painel</NavLink> {/* NOVO (Etapa 4) */}
+          </>
         )}
+        {/* NOVO (Aula 12, Etapa 4): qualquer perfil logado tem as suas inscrições */}
+        {usuario && <NavLink to="/minhas-inscricoes">Minhas inscrições</NavLink>}
         <NavLink to="/sobre">Sobre o projeto</NavLink>
 
         {/* NOVO (Aula 12): a área da sessão, à direita do menu */}
