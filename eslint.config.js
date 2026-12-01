@@ -18,4 +18,13 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  // NOVO (Aula 12): o SessaoContext.jsx exporta um componente (SessaoProvider)
+  // e um hook (useSessao). Isso só afeta o Fast Refresh em desenvolvimento,
+  // então aqui a regra vira aviso, como no roteiro (1 aviso, 0 erros)
+  {
+    files: ['src/contexto/**/*.{js,jsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'warn',
+    },
+  },
 ])

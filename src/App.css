@@ -447,3 +447,51 @@
   color: #64748b;
   font-style: italic;
 }
+
+/* ================= NOVO (Aula 12, Etapa 1): a área da sessão ================= */
+/* links à esquerda, sessão à direita; em tela estreita, a sessão desce */
+.app-nav {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* margin-left: auto empurra o bloco para a ponta direita do menu */
+.sessao {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sessao-usuario {
+  color: #102a43;
+  font-weight: 600;
+}
+
+/* o perfil vira uma etiqueta: ALUNO ou ADMIN */
+.sessao-usuario small {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef6fd;
+  border: 1px solid #c9e1f5;
+  color: #1769aa;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+/* Sair é um botão (executa uma ação), com cara de link do menu */
+.sessao-sair {
+  padding: 8px 14px;
+  border: 1px solid #dce4ee;
+  border-radius: 10px;
+  background: #fff;
+  color: #526174;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sessao-sair:hover {
+  color: #b42318;
+  border-color: #f3c2bd;
+}

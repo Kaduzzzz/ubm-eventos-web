@@ -1,8 +1,23 @@
-import { NavLink, Outlet } from "react-router";
+import { startTransition } from "react"; // NOVO (Aula 12)
+import { NavLink, Outlet, useNavigate } from "react-router";
 import Header from "./Header";
 import Rodape from "./Rodape";
+import { useSessao } from "../contexto/SessaoContext"; // NOVO (Aula 12)
 
 function Layout() {
+  // NOVO (Aula 12): a sessão vem do contexto, sem props
+  const { usuario, carregando, sair } = useSessao();
+  const navigate = useNavigate();
+
+  // NOVO (Aula 12): sai e volta para a lista. A navegação e o fim da sessão
+  // vão na mesma transição, para a página atual não piscar sem usuário
+  function encerrarSessao() {
+    startTransition(() => {
+      navigate("/");
+      sair();
+    });
+  }
+
   return (
     <>
       <Header />
@@ -11,6 +26,18 @@ function Layout() {
         {/* NOVO (Aula 9): leva ao formulário de cadastro */}
         <NavLink to="/eventos/novo">Novo evento</NavLink>
         <NavLink to="/sobre">Sobre o projeto</NavLink>
+
+        {/* NOVO (Aula 12): a área da sessão, à direita do menu */}
+        {!carregando && usuario && (
+          <div className="sessao">
+            <span className="sessao-usuario">
+              Olá, {usuario.nome} <small>{usuario.perfil}</small>
+            </span>
+            <button type="button" className="sessao-sair" onClick={encerrarSessao}>
+              Sair
+            </button>
+          </div>
+        )}
       </nav>
 
       <Outlet />
