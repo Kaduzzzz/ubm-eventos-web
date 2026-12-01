@@ -386,3 +386,14 @@
   border-radius: 10px;
   color: #8a1c14;
 }
+
+/* DESAFIO (Aula 9): a variação vermelha do .botao, para ações sem volta */
+.botao-perigo {
+  margin-top: 22px;
+  background: #b42318;
+  box-shadow: 0 4px 10px rgba(180, 35, 24, 0.2);
+}
+
+.botao-perigo:hover {
+  background: #912018;
+}

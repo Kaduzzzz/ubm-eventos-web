@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router";
+import { useNavigate, useParams, Link } from "react-router";
 import axios from "axios";
 
 function EventoDetalhe() {
@@ -7,6 +7,9 @@ function EventoDetalhe() {
   const [evento, setEvento] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(false);
+  // DESAFIO (Aula 9): os Hooks novos ficam no topo, antes dos ifs
+  const [excluindo, setExcluindo] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function carregarEvento() {
@@ -21,6 +24,21 @@ function EventoDetalhe() {
     }
     carregarEvento();
   }, [id]);
+
+  // DESAFIO (Aula 9): apaga o evento e volta para a lista
+  async function excluir() {
+    const confirmou = window.confirm(`Deseja excluir o evento "${evento.titulo}"?`);
+    if (!confirmou) return; // cancelou: nada acontece
+
+    setExcluindo(true);
+    try {
+      await axios.delete(`http://localhost:3001/eventos/${id}`); // 204
+      navigate("/");
+    } catch {
+      window.alert("Não foi possível excluir o evento.");
+      setExcluindo(false); // libera o botão para tentar de novo
+    }
+  }
 
   if (carregando) {
     return <p className="aviso">Carregando detalhes do evento...</p>;
@@ -47,6 +65,16 @@ function EventoDetalhe() {
         <p className="detalhe-info"><strong>Palestrante:</strong> {evento.palestrante}</p>
       )}
       <p className="detalhe-vagas">{evento.vagas} vagas disponíveis</p>
+
+      {/* DESAFIO (Aula 9): exclusão pelo portal */}
+      <button
+        type="button"
+        className="botao botao-perigo"
+        onClick={excluir}
+        disabled={excluindo}
+      >
+        {excluindo ? "Excluindo..." : "Excluir evento"}
+      </button>
     </article>
   );
 }
