@@ -43,7 +43,9 @@ function EventoDetalhe() {
       <h2>{evento.titulo}</h2>
       <p className="detalhe-info"><strong>Data:</strong> {evento.data}</p>
       <p className="detalhe-info"><strong>Local:</strong> {evento.local}</p>
-      <p className="detalhe-info"><strong>Palestrante:</strong> {evento.palestrante}</p>
+      {evento.palestrante && (
+        <p className="detalhe-info"><strong>Palestrante:</strong> {evento.palestrante}</p>
+      )}
       <p className="detalhe-vagas">{evento.vagas} vagas disponíveis</p>
     </article>
   );

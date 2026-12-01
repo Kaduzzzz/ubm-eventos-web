@@ -10,21 +10,23 @@ function Home() {
   const [eventos, setEventos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(false);
-
-  async function carregarEventos() {
-    try {
-      const resposta = await axios.get('http://localhost:3001/eventos');
-      setEventos(resposta.data);
-    } catch (excecao) {
-      setErro(true);
-    } finally {
-      setCarregando(false);
-    }
-  }
+  // cada clique em "Tentar novamente" muda este número e refaz a busca
+  const [recarga, setRecarga] = useState(0);
 
   useEffect(() => {
+    // a função mora dentro do efeito: o setState só roda depois do await
+    async function carregarEventos() {
+      try {
+        const resposta = await axios.get('http://localhost:3001/eventos');
+        setEventos(resposta.data);
+      } catch {
+        setErro(true);
+      } finally {
+        setCarregando(false);
+      }
+    }
     carregarEventos();
-  }, []);
+  }, [recarga]);
 
   const eventosFiltrados = eventos.filter((evento) =>
     evento.titulo.toLowerCase().includes(busca.toLowerCase())
@@ -44,7 +46,7 @@ function Home() {
           onClick={() => {
             setErro(false);
             setCarregando(true);
-            carregarEventos();
+            setRecarga((anterior) => anterior + 1);
           }}
         >
           Tentar novamente

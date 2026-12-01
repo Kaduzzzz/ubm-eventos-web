@@ -8,7 +8,8 @@ function EventoCard({ id, titulo, tipo, data, local, vagas, palestrante }) {
       <span className="evento-tipo">{tipo}</span>
       <h3>{titulo}</h3>
       <p className="evento-info">{data} • {local}</p>
-      <p className="evento-info">⚔️ Mestre: {palestrante}</p>
+      {/* o banco não tem palestrante: a linha só aparece se a API mandar */}
+      {palestrante && <p className="evento-info">⚔️ Mestre: {palestrante}</p>}
       <p className="evento-vagas">✦ {vagas} vagas disponíveis</p>
       
       {/* NOVO: O botão mágico que leva para os detalhes[cite: 1] */}
